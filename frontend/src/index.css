@@ -1,0 +1,467 @@
+/* ==========================================================================
+   Fare Watch - design system
+   Concept: an airport departures board. Each tracked route is a row on the
+   board; when its fare drops to/below target, the row "flips" to an amber
+   BELOW TARGET state - the one moment of colour on an otherwise quiet,
+   instrument-panel-dark interface.
+   ========================================================================== */
+
+:root {
+  --bg: #10161d;
+  --panel: #1a2330;
+  --panel-alt: #212c3b;
+  --ink: #ede6d6;
+  --ink-muted: #8792a3;
+  --rule: #2a3444;
+  --amber: #f2a63c;
+  --amber-ink: #1a1206;
+  --teal: #4c9a8e;
+  --danger: #c4604f;
+
+  --font-display: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-body: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 3px;
+  --board-max-width: 920px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.012) 0px,
+    rgba(255, 255, 255, 0.012) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: var(--amber);
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ---------- layout shells ---------- */
+
+.screen-center {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.app-shell {
+  max-width: var(--board-max-width);
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+/* ---------- wordmark ---------- */
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.wordmark__mark {
+  color: var(--amber);
+  font-size: 16px;
+}
+
+/* ---------- header ---------- */
+
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.app-header__status {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.app-header__status strong {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.btn-signout {
+  background: none;
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  border-radius: var(--radius);
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-signout:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+/* ---------- panels ---------- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.panel + .panel {
+  margin-top: 20px;
+}
+
+.panel__title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+
+/* ---------- forms ---------- */
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr 1.3fr 1fr 0.9fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.field input,
+.field select {
+  background: var(--panel-alt);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 9px 10px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.field input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.7;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--amber);
+}
+
+.field--iata input {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.field-price {
+  display: flex;
+}
+
+.field-price select {
+  border-radius: var(--radius) 0 0 var(--radius);
+  border-right: none;
+  width: 66px;
+  flex-shrink: 0;
+}
+
+.field-price input {
+  border-radius: 0 var(--radius) var(--radius) 0;
+  min-width: 0;
+  flex: 1;
+}
+
+.btn-primary {
+  background: var(--amber);
+  color: var(--amber-ink);
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.form-error {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+/* ---------- the board ---------- */
+
+.board-header-row,
+.board-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.9fr 0.9fr 1.2fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.board-header-row {
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.board-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.board-row {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-size: 14px;
+}
+
+.board-row:last-child {
+  border-bottom: none;
+}
+
+.board-row--paused {
+  opacity: 0.5;
+}
+
+.board-row__route {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.board-row__meta {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.board-row__fare--empty {
+  color: var(--ink-muted);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  border-radius: var(--radius);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform-style: preserve-3d;
+}
+
+.status-badge--watching {
+  background: rgba(76, 154, 142, 0.15);
+  color: var(--teal);
+  border: 1px solid rgba(76, 154, 142, 0.35);
+}
+
+.status-badge--below {
+  background: var(--amber);
+  color: var(--amber-ink);
+  animation: flap-in 0.5s ease-out;
+}
+
+.status-badge--paused {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--rule);
+}
+
+@keyframes flap-in {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  60% {
+    transform: rotateX(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.board-row__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.icon-btn {
+  background: none;
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-muted);
+}
+
+.icon-btn--danger:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.board-empty {
+  padding: 32px 4px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* ---------- login ---------- */
+
+.login-panel {
+  width: 100%;
+  max-width: 360px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+}
+
+.login-panel .wordmark {
+  display: flex;
+  margin-bottom: 4px;
+}
+
+.login-panel__tagline {
+  color: var(--ink-muted);
+  font-size: 13px;
+  margin: 6px 0 24px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-form .btn-primary {
+  margin-top: 6px;
+  width: 100%;
+  padding: 11px 16px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 720px) {
+  .field-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .board-header-row {
+    display: none;
+  }
+
+  .board-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 4px;
+  }
+
+  .board-row__actions {
+    justify-content: flex-start;
+    margin-top: 4px;
+  }
+}
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .status-badge--below {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+}
